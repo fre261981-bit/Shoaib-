@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shoaib Hub</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 16px;
+      background: #0b1020;
+      color: #f8fafc;
+      font-family: system-ui, sans-serif;
+    }
+    .box {
+      max-width: 720px;
+      margin: 0 auto;
+      background: #151e35;
+      padding: 16px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+    .btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0;
+    }
+    button {
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 0;
+      background: #38bdf8;
+      color: #06131f;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .panel {
+      display: none;
+      background: #0d1426;
+      padding: 14px;
+      border-radius: 12px;
+      margin-top: 10px;
+    }
+    .panel.show {
+      display: block;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      background: #080d1a;
+      color: #fff;
+      margin-bottom: 10px;
+      box-sizing: border-box;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>⚡ Shoaib Hub</h2>
+    <p>नीचे किसी भी बटन पर दबाएं:</p>
+
+    <div class="btns">
+      <button type="button" onclick="showBox('home')">Home</button>
+      <button type="button" onclick="showBox('games')">Games</button>
+      <button type="button" onclick="showBox('calc')">Calc</button>
+      <button type="button" onclick="showBox('ai')">AI Search</button>
+    </div>
+
+    <div id="home" class="panel show">
+      <h3>Home</h3>
+      <p>आपकी वेबसाइट अब तैयार है। ऊपर से Games, Calc या AI Search चुनें।</p>
+    </div>
+
+    <div id="games" class="panel">
+      <h3>Games</h3>
+      <p>Number Guess (1 से 10 के बीच):</p>
+      <input id="numInput" type="number" min="1" max="10" placeholder="1 से 10 तक नंबर लिखें" />
+      <button type="button" onclick="checkGuess()">जांचें</button>
+      <p id="guessOut"></p>
+    </div>
+
+    <div id="calc" class="panel">
+      <h3>Calculator</h3>
+      <input id="calcInput" type="text" placeholder="जैसे 25+15 या 12*4" />
+      <button type="button" onclick="runCalc()">हिसाब करें</button>
+      <p id="calcOut"></p>
+    </div>
+
+    <div id="ai" class="panel">
+      <h3>AI Search</h3>
+      <input id="aiInput" type="text" placeholder="यहाँ जो खोजना है लिखें..." />
+      <button type="button" onclick="searchNow()">Google में खोजें</button>
+      <p id="aiOut"></p>
+    </div>
+  </div>
+
+  <script>
+    const secret = Math.floor(Math.random() * 10) + 1;
+
+    function showBox(id) {
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('show'));
+      document.getElementById(id).classList.add('show');
+    }
+
+    function checkGuess() {
+      const val = Number(document.getElementById('numInput').value);
+      const out = document.getElementById('guessOut');
+      if (!val) {
+        out.textContent = '1 से 10 के बीच नंबर लिखें।';
+        return;
+      }
+      out.textContent = val === secret ? 'सही जवाब! आप जीत गए।' : (val < secret ? 'थोड़ा बड़ा नंबर डालें।' : 'थोड़ा छोटा नंबर डालें।');
+    }
+
+    function runCalc() {
+      const expr = document.getElementById('calcInput').value.trim();
+      const out = document.getElementById('calcOut');
+      if (!/^[0-9+\-*/().\s]+$/.test(expr)) {
+        out.textContent = 'केवल अंक और +, -, *, / लिखें।';
+        return;
+      }
+      try {
+        out.textContent = 'जवाब: ' + Function('"use strict";return (' + expr + ')')();
+      } catch {
+        out.textContent = 'सही हिसाब नहीं हो सका।';
+      }
+    }
+
+    function searchNow() {
+      const q = document.getElementById('aiInput').value.trim();
+      const out = document.getElementById('aiOut');
+      if (!q) {
+        out.textContent = 'पहले कुछ लिखें।';
+        return;
+      }
+      const url = 'https://www.google.com/search?q=' + encodeURIComponent(q);
+      out.innerHTML = '<a href="' + url + '" target="_blank" rel="noopener" style="color:#38bdf8;">यहाँ दबाकर "' + q + '" का सर्च खोलें</a>';
+    }
+  </script>
+</body>
+</html>
